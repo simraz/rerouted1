@@ -1,0 +1,231 @@
+@import "../css/normalize.css";
+@import "../css/styles.css";
+
+body {
+  margin: 0;
+}
+
+.arrow-btn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  display: block;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+  transition: opacity 600ms ease;
+}
+
+.is-visible {
+  display: block !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+.arrow1,
+.arrow2,
+.arrow3,
+.backarrow2,
+.backarrow3,
+.backarrow4 {
+  background: transparent;
+}
+
+.arrow4.is-visible {
+  display: block !important;
+}
+
+.headline,
+.airplane,
+.firsttext,
+.secondtext,
+.thirdtext,
+.outergraph,
+.outerpie,
+.allgraphs {
+  transition: all 900ms ease;
+}
+
+.headline--left {
+  left: -100%;
+}
+
+.panel-visible {
+  right: 10% !important;
+}
+
+.airplane--hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.airplane--exit {
+  animation: plane-fly-away 1500ms ease-in forwards !important;
+  opacity: 1;
+}
+
+@keyframes plane-fly-away {
+  0% {
+    left: 24%;
+    bottom: 520px;
+    width: 25%;
+    transform: rotate(-20deg);
+    opacity: 1;
+  }
+  45% {
+    left: 44%;
+    bottom: 700px;
+    width: 20%;
+    transform: rotate(-28deg);
+    opacity: 1;
+  }
+  100% {
+    left: 120%;
+    bottom: 1300px;
+    width: 10%;
+    transform: rotate(-36deg);
+    opacity: 0;
+  }
+}
+
+.outergraph {
+  opacity: 0;
+}
+
+.outergraph.is-visible {
+  opacity: 1;
+  right: -10%;
+}
+
+.outerpie {
+  opacity: 0;
+}
+
+.outerpie.is-visible {
+  opacity: 1;
+}
+
+.pie-active {
+  color: darkblue !important;
+  animation: 1s beat infinite;
+}
+
+.allgraphs {
+  opacity: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.allgraphs.is-visible {
+  opacity: 1;
+}
+
+.line-chart {
+  width: 100%;
+  height: 100%;
+}
+
+/* Keep section graphs contained to their own section bounds */
+.section2 .allgraphs,
+.section3 .allgraphs,
+.section4 .allgraphs,
+.section5 .allgraphs,
+.section6 .allgraphs {
+  position: sticky !important;
+  top: 40px;
+}
+
+.graph0,
+.graph1,
+.graph2,
+.graph3,
+.graph4,
+.graph5 {
+  position: sticky !important;
+}
+
+/* Create a clear break before the final long-form section */
+.section7 {
+  position: relative;
+  margin-top: 260px;
+  padding-top: 220px;
+}
+
+.section7::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 220px;
+  background: transparent;
+}
+
+.section7 .ninthtext {
+  position: relative;
+  padding-top: 80px;
+  background-color: rgba(173, 216, 230, 0.82);
+}
+
+@media only screen and (max-width: 630px) {
+  .section2 .allgraphs,
+  .section3 .allgraphs,
+  .section4 .allgraphs,
+  .section5 .allgraphs,
+  .section6 .allgraphs,
+  .graph0,
+  .graph1,
+  .graph2,
+  .graph3,
+  .graph4,
+  .graph5 {
+    position: absolute !important;
+  }
+}
+
+.thirdpage {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  padding-top: 48px;
+  transition: opacity 500ms ease;
+}
+
+.thirdpage.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.thirdtext.thirdtext-card {
+  position: relative;
+  top: auto;
+  right: auto;
+  left: auto;
+  width: min(58vw, 780px);
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 32px 36px;
+  background-color: rgba(135, 206, 235, 0.75);
+}
+
+.thirdpage .arrow4 {
+  position: absolute;
+  bottom: 74px;
+  left: 50%;
+  margin-top: 0;
+  transform: translateX(-50%) rotate(90deg);
+  right: auto;
+  top: auto;
+}
+
+.thirdpage .backarrow4 {
+  position: absolute;
+  left: 36px;
+  top: 50%;
+  transform: translateY(-50%) rotate(180deg);
+}
